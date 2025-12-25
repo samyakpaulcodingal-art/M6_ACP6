@@ -1,0 +1,59 @@
+<script>
+let balance = 0;
+let income = 0;
+let expense = 0;
+
+function addTransaction() {
+    let text = document.getElementById("text").value.trim();
+    let amount = document.getElementById("amount").value;
+    let type = document.getElementById("type").value;
+
+    // Validation 1: Empty description
+    if (text === "") {
+        alert("Description cannot be empty");
+        return;
+    }
+
+    // Validation 2: Empty amount
+    if (amount === "") {
+        alert("Amount cannot be empty");
+        return;
+    }
+
+    amount = Number(amount);
+
+    // Validation 3: Amount must be a number & > 0
+    if (isNaN(amount) || amount <= 0) {
+        alert("Enter a valid amount greater than 0");
+        return;
+    }
+
+    // Validation 4: Debit cannot exceed balance
+    if (type === "expense" && amount > balance) {
+        alert("Insufficient Balance");
+        return;
+    }
+
+    let list = document.getElementById("list");
+    let item = document.createElement("li");
+
+    if (type === "income") {
+        income += amount;
+        balance += amount;
+        item.innerHTML = text + " +₹" + amount;
+    } else {
+        expense += amount;
+        balance -= amount;
+        item.innerHTML = text + " -₹" + amount;
+    }
+
+    list.appendChild(item);
+
+    document.getElementById("income").innerHTML = "₹ " + income;
+    document.getElementById("expense").innerHTML = "₹ " + expense;
+    document.getElementById("balance").innerHTML = "₹ " + balance;
+
+    document.getElementById("text").value = "";
+    document.getElementById("amount").value = "";
+}
+</script>
